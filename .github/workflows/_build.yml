@@ -31,9 +31,8 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: "8.x"
           cache: true
-          cache-dependency-path: './GroupBox.Avalonia*/packages.lock.json'
+          cache-dependency-path: "./GroupBox.Avalonia*/packages*.lock.json"
 
       - name: NPM - Clean Install
         run: npm ci

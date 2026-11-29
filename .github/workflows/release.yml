@@ -8,7 +8,6 @@ on:
       - main
       - develop
 env:
-  DOTNET_ROLL_FORWARD: "Major"
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
   DOTNET_NOLOGO: 1
@@ -44,9 +43,8 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: "8.x"
           cache: true
-          cache-dependency-path: './GroupBox.Avalonia*/packages.lock.json'
+          cache-dependency-path: "./GroupBox.Avalonia*/packages*.lock.json"
 
       - run: npm i -g npm@latest
 
