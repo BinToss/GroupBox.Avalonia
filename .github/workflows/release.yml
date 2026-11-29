@@ -35,17 +35,18 @@ jobs:
         with:
           fetch-depth: 0 # necessary for semantic release
 
-      - run: corepack enable # enable corepack before setup-node
+      - run: corepack install && corepack enable # enable corepack before setup-node
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - run: corepack enable # enable corepack AFTER setup-node
-      - name: Setup Node Cache
+      - run: corepack install && corepack enable # enable corepack AFTER setup-node
+      - if: ${{matrix.os != 'windows-latest'}}
+        name: Setup Node Cache
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: yarn
-      - run: corepack enable # Assure it's enabled
+      - run: corepack install && corepack enable # Assure it's enabled
       - run: yarn install --immutable
 
       # - name: NPM - Audit Signatures
