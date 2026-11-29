@@ -18,6 +18,7 @@ node_modules
 
 .tmp/
 GroupBox.Avalonia.Sample/TargetFrameworkSwitcher.targets
+.dotnet
 .env
 .eslintcache
 *.tsbuildinfo
